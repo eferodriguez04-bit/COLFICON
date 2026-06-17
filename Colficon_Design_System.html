@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Colficon · Design System</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;0,9..40,800;1,9..40,400&family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  /* ===== TOKENS DE COLOR ===== */
+  --teal:#24B5B8;
+  --teal-dark:#1A9295;
+  --teal-deep:#0F6E56;
+  --teal-mid:#5DCAA5;
+  --teal-light:#E1F5F2;
+  --teal-50:#F0FAF9;
+  --yellow:#F6D60A;
+  --yellow-dark:#D4B800;
+  --yellow-soft:#FEFAE8;
+  --navy:#18283f;
+  --white:#FFFFFF;
+  --green-soft:#EAF5EC;
+  --g900:#1a1a1a;--g700:#444441;--g500:#888780;--g300:#c9c8c2;--g200:#E8E8E4;--g100:#F4F4F2;
+  --red-bg:#FCEBEB;--red:#A32D2D;
+
+  /* ===== TOKENS DE TIPOGRAFÍA ===== */
+  --font:'DM Sans',system-ui,sans-serif;
+  --serif:'DM Serif Display',Georgia,serif;
+  --mono:'JetBrains Mono',monospace;
+  --fs-display:48px;--fs-h1:34px;--fs-h2:24px;--fs-h3:18px;--fs-body:16px;--fs-sm:14px;--fs-xs:12px;
+
+  /* ===== TOKENS DE ESPACIADO ===== */
+  --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;--sp-7:48px;--sp-8:64px;
+
+  /* ===== TOKENS DE RADIO ===== */
+  --r-sm:8px;--r-md:12px;--r-lg:20px;--r-xl:28px;--r-pill:40px;
+
+  /* ===== SOMBRAS ===== */
+  --shadow-card:0 14px 36px rgba(15,110,86,.18);
+  --shadow-soft:0 4px 16px rgba(15,110,86,.10);
+}
+html{scroll-behavior:smooth}
+body{background:#f0f0ec;font-family:var(--font);color:var(--g700);line-height:1.6;-webkit-font-smoothing:antialiased}
+
+/* ===== LAYOUT ===== */
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px 80px}
+.hero{background:linear-gradient(160deg,#24B5B8 0%,#1A9295 100%);border-radius:0 0 32px 32px;padding:60px 48px 52px;position:relative;overflow:hidden;margin-bottom:48px}
+.hero::before{content:"";position:absolute;top:-120px;right:-80px;width:360px;height:360px;border-radius:50%;background:rgba(255,255,255,.05)}
+.hero::after{content:"";position:absolute;bottom:-140px;left:-100px;width:380px;height:380px;border-radius:50%;background:rgba(246,214,10,.06)}
+.hero-in{max-width:1080px;margin:0 auto;position:relative;z-index:2}
+.hero .eyebrow{font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-light);margin-bottom:12px}
+.hero h1{font-family:var(--serif);font-size:52px;color:#fff;line-height:1.04;margin-bottom:10px}
+.hero h1 em{color:var(--yellow);font-style:italic}
+.hero p{font-size:18px;color:#D6F5F4;max-width:560px}
+.hero .bar{width:54px;height:4px;background:var(--yellow);border-radius:2px;margin-top:18px}
+
+/* ===== NAV ===== */
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:48px}
+.nav a{font-size:13px;font-weight:500;color:var(--teal-deep);background:#fff;border:1px solid var(--g200);padding:8px 16px;border-radius:var(--r-pill);text-decoration:none;transition:all .15s}
+.nav a:hover{background:var(--teal);color:#fff;border-color:var(--teal)}
+
+/* ===== SECTIONS ===== */
+.section{margin-bottom:64px}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
+.sec-num{font-family:var(--serif);font-size:20px;color:var(--teal-mid);font-style:italic}
+.sec-head h2{font-family:var(--serif);font-size:32px;color:var(--navy)}
+.sec-desc{font-size:15px;color:var(--g500);margin-bottom:28px;max-width:680px}
+.layer-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-deep);background:var(--teal-light);padding:4px 12px;border-radius:var(--r-pill);margin-bottom:16px}
+
+.subhead{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--g500);margin:28px 0 14px}
+
+/* ===== COLOR SWATCHES ===== */
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.sw{border-radius:var(--r-md);overflow:hidden;border:1px solid var(--g200);background:#fff}
+.sw-color{height:88px;display:flex;align-items:flex-end;padding:10px}
+.sw-color .role{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:3px 8px;border-radius:20px;background:rgba(255,255,255,.85);color:var(--g700)}
+.sw-info{padding:10px 12px}
+.sw-info .name{font-size:13px;font-weight:500;color:var(--g900)}
+.sw-info .hex{font-family:var(--mono);font-size:12px;color:var(--g500);margin-top:2px}
+
+/* ===== TYPE SCALE ===== */
+.typecard{background:#fff;border:1px solid var(--g200);border-radius:var(--r-md);padding:8px 0;overflow:hidden}
+.typerow{display:flex;align-items:baseline;gap:20px;padding:14px 20px;border-bottom:1px solid var(--g100)}
+.typerow:last-child{border-bottom:none}
+.typerow .meta{width:150px;flex-shrink:0;font-family:var(--mono);font-size:11px;color:var(--g500);line-height:1.5}
+.typerow .sample{flex:1;color:var(--navy);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ===== SPACING ===== */
+.spacerow{display:flex;align-items:center;gap:16px;margin-bottom:10px}
+.spacebar{height:18px;background:var(--teal-mid);border-radius:4px}
+.spacelabel{font-family:var(--mono);font-size:12px;color:var(--g500);width:120px}
+
+/* ===== RADIUS ===== */
+.radii{display:flex;gap:16px;flex-wrap:wrap}
+.radio-box{width:90px}
+.radio-vis{height:64px;background:var(--teal-light);border:1.5px solid var(--teal);}
+.radio-box .lbl{font-family:var(--mono);font-size:11px;color:var(--g500);margin-top:8px;text-align:center}
+
+/* ===== COMPONENT DEMO ===== */
+.demo{background:#fff;border:1px solid var(--g200);border-radius:var(--r-md);padding:28px;margin-bottom:14px}
+.demo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+
+/* component: button */
+.c-btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--font);font-size:15px;font-weight:500;padding:12px 24px;border-radius:var(--r-pill);border:none;cursor:pointer;text-decoration:none}
+.c-btn-primary{background:var(--teal);color:#fff}
+.c-btn-accent{background:var(--yellow);color:var(--navy)}
+.c-btn-ghost{background:transparent;color:var(--teal-deep);border:1.5px solid var(--teal)}
+
+/* component: badge */
+.c-badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:5px 12px;border-radius:var(--r-pill)}
+.c-badge-teal{background:var(--teal-light);color:var(--teal-deep)}
+.c-badge-yellow{background:var(--yellow-soft);color:#854F0B;border:1px solid var(--yellow)}
+.c-badge-urgent{background:var(--red-bg);color:var(--red)}
+
+/* component: data card */
+.c-datacard{background:linear-gradient(150deg,#24B5B8,#1A9295);border-radius:var(--r-lg);padding:24px;color:#fff;box-shadow:var(--shadow-soft)}
+.c-datacard .num{font-family:var(--serif);font-size:44px;line-height:1;color:var(--yellow)}
+.c-datacard .lbl{font-size:14px;color:var(--teal-light);margin-top:8px}
+
+/* component: nit capsule */
+.c-nit{display:inline-flex;flex-direction:column;border-radius:var(--r-sm);overflow:hidden;border:1.5px solid var(--teal-light);min-width:72px}
+.c-nit .d{font-size:22px;font-weight:800;color:var(--navy);text-align:center;padding:6px 0 4px;background:#fff}
+.c-nit .n{font-size:11px;font-weight:700;color:#fff;text-align:center;padding:4px 0;background:var(--teal)}
+
+/* component: quote */
+.c-quote{border-left:4px solid var(--yellow);padding:6px 0 6px 20px;border-radius:0}
+.c-quote p{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--navy);line-height:1.4}
+.c-quote .who{font-size:13px;color:var(--g500);margin-top:8px;font-style:normal}
+
+/* component: footer brand */
+.c-foot{display:flex;justify-content:space-between;align-items:center;background:var(--teal);border-radius:var(--r-md);padding:14px 20px}
+.c-foot .logo{font-family:var(--serif);font-size:22px;color:#fff}
+.c-foot .logo em{color:var(--yellow);font-style:italic}
+.c-foot .handle{font-size:13px;color:var(--teal-light)}
+
+/* ===== CODE BLOCK ===== */
+.code{background:var(--navy);border-radius:var(--r-sm);padding:14px 16px;margin-top:12px;overflow-x:auto}
+.code pre{font-family:var(--mono);font-size:12px;color:#9FE1CB;line-height:1.6;white-space:pre}
+.code .tk{color:#F6D60A}
+.code .tv{color:#fff}
+
+/* ===== TEMPLATE PREVIEWS ===== */
+.tmpl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.tmpl{border-radius:var(--r-md);overflow:hidden;border:1px solid var(--g200);background:#fff}
+.tmpl-canvas{aspect-ratio:4/5;position:relative;overflow:hidden;display:flex;flex-direction:column;padding:20px}
+.tmpl-label{padding:12px 16px;font-size:13px;font-weight:500;color:var(--g900);border-top:1px solid var(--g100)}
+.tmpl-label span{display:block;font-size:11px;color:var(--g500);font-weight:400;margin-top:2px}
+
+/* hook slide */
+.t-hook{background:linear-gradient(155deg,#24B5B8,#1A9295);justify-content:center}
+.t-hook .tag{align-self:flex-start;background:var(--yellow);color:var(--navy);font-size:10px;font-weight:700;padding:4px 10px;border-radius:20px;text-transform:uppercase}
+.t-hook h4{font-family:var(--serif);color:#fff;font-size:26px;line-height:1.15;margin-top:auto}
+.t-hook .hl{color:var(--yellow);font-style:italic}
+.t-hook .foot{margin-top:auto;font-size:12px;color:var(--teal-light);font-weight:500}
+
+/* content slide */
+.t-content{background:#fff}
+.t-content .n{width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}
+.t-content h4{font-size:19px;color:var(--navy);font-weight:700;margin-top:14px;line-height:1.25}
+.t-content p{font-size:13px;color:var(--g500);margin-top:8px}
+.t-content .foot{margin-top:auto;font-size:11px;color:var(--teal-deep);font-weight:700}
+
+/* cta slide */
+.t-cta{background:linear-gradient(155deg,#1A9295,#0F6E56);justify-content:center;text-align:center;align-items:center}
+.t-cta h4{font-family:var(--serif);color:#fff;font-size:24px;line-height:1.2}
+.t-cta .btn{margin-top:16px;background:var(--yellow);color:var(--navy);font-size:13px;font-weight:700;padding:10px 22px;border-radius:30px}
+.t-cta .foot{margin-top:18px;font-size:12px;color:var(--teal-light)}
+
+.note{background:var(--yellow-soft);border:1px solid var(--yellow);border-radius:var(--r-sm);padding:14px 18px;font-size:14px;color:#633806;margin-top:20px}
+.note b{font-weight:700}
+
+.footer{text-align:center;font-size:12px;color:var(--g500);margin-top:60px;padding-top:30px;border-top:1px solid var(--g200)}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-in">
+    <div class="eyebrow">Design System · Identidad visual</div>
+    <h1>Col<em>ficon</em> Design System</h1>
+    <p>La fuente única de verdad para todas las piezas de Colficon: redes sociales, documentos y web. Cuatro capas, de los tokens base a las plantillas listas.</p>
+    <div class="bar"></div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="nav">
+    <a href="#tokens">1 · Tokens</a>
+    <a href="#estilos">2 · Estilos base</a>
+    <a href="#componentes">3 · Componentes</a>
+    <a href="#plantillas">4 · Plantillas</a>
+    <a href="#reglas">Reglas de oro</a>
+  </div>
+
+  <!-- ============ CAPA 1: TOKENS ============ -->
+  <div class="section" id="tokens">
+    <span class="layer-tag">Capa 1 · Los átomos</span>
+    <div class="sec-head"><span class="sec-num">01</span><h2>Tokens</h2></div>
+    <p class="sec-desc">Los valores crudos de la marca. Todo lo demás se construye a partir de aquí. Si cambia un token, cambia todo el sistema de forma consistente.</p>
+
+    <div class="subhead">Colores principales</div>
+    <div class="swatches">
+      <div class="sw"><div class="sw-color" style="background:#24B5B8"><span class="role">Primario</span></div><div class="sw-info"><div class="name">Turquesa</div><div class="hex">#24B5B8</div></div></div>
+      <div class="sw"><div class="sw-color" style="background:#1A9295"><span class="role">Oscuro</span></div><div class="sw-info"><div class="name">Turquesa dark</div><div class="hex">#1A9295</div></div></div>
+      <div class="sw"><div class="sw-color" style="background:#0F6E56"><span class="role">Profundo</span></div><div class="sw-info"><div class="name">Turquesa deep</div><div class="hex">#0F6E56</div></div></div>
+      <div class="sw"><div class="sw-color" style="background:#F6D60A"><span class="role">Acento</span></div><div class="sw-info"><div class="name">Amarillo</div><div class="hex">#F6D60A</div></div></div>
+      <div class="sw"><div class="sw-color" style="background:#18283f"><span class="role" style="color:#fff;background:rgba(255,255,255,.18)">Texto</span></div><div class="sw-info"><div class="name">Navy</div><div class="hex">#18283f</div></div></div>
+    </div>
+
+    <div class="subhead">Tonos de apoyo</div>
+    <div class="swatches">
+      <div class="sw"><div class="sw-color" style="background:#5DCAA5"></div><div class="sw-info"><div class="name">Turquesa medio</div><div class="hex">#5DCAA5</div></div></div>
+      <div class="sw"><div class="sw-color" style="background:#E1F5F2"></div><div class="sw-info"><div class="name">Turquesa claro</div><div class="hex">#E1F5F2</div></div></div>
+      <div class="sw"><div class="sw-color" style="background:#FEFAE8"></div><div class="sw-info"><div class="name">Amarillo suave</div><div class="hex">#FEFAE8</div></div></div>
+      <div class="sw"><div class="sw-color" style="background:#F4F4F2"></div><div class="sw-info"><div class="name">Gris claro</div><div class="hex">#F4F4F2</div></div></div>
+      <div class="sw"><div class="sw-color" style="background:#444441"></div><div class="sw-info"><div class="name">Gris texto</div><div class="hex">#444441</div></div></div>
+    </div>
+
+    <div class="code"><pre><span class="tk">--teal</span>:<span class="tv"> #24B5B8</span>;   <span class="tk">--teal-dark</span>:<span class="tv"> #1A9295</span>;  <span class="tk">--teal-deep</span>:<span class="tv"> #0F6E56</span>;
+<span class="tk">--yellow</span>:<span class="tv"> #F6D60A</span>; <span class="tk">--navy</span>:<span class="tv"> #18283f</span>;      <span class="tk">--teal-light</span>:<span class="tv"> #E1F5F2</span>;</pre></div>
+
+    <div class="subhead">Tipografía</div>
+    <div class="typecard">
+      <div class="typerow"><div class="meta">DM Serif Display<br>48px · italic</div><div class="sample" style="font-family:var(--serif);font-size:40px;font-style:italic">Colficon</div></div>
+      <div class="typerow"><div class="meta">DM Serif Display<br>34px</div><div class="sample" style="font-family:var(--serif);font-size:30px">Titular principal</div></div>
+      <div class="typerow"><div class="meta">DM Sans · 700<br>18px</div><div class="sample" style="font-weight:700;font-size:18px">Subtítulo en bold</div></div>
+      <div class="typerow"><div class="meta">DM Sans · 400<br>16px</div><div class="sample" style="font-size:16px">Texto de cuerpo para descripciones y captions.</div></div>
+      <div class="typerow"><div class="meta">DM Sans · 500<br>12px · caps</div><div class="sample" style="font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase">Etiqueta pequeña</div></div>
+    </div>
+    <div class="note"><b>Nota tipográfica:</b> el logo usa CoolveticaRG. Para piezas, Helvetica/Arial Narrow. En digital (web, plantillas) se usa <b>DM Sans</b> e <b>Inter</b> como sustitutos cercanos, y DM Serif Display para titulares con personalidad.</div>
+
+    <div class="subhead">Espaciado</div>
+    <div>
+      <div class="spacerow"><span class="spacelabel">--sp-2 · 8px</span><div class="spacebar" style="width:8px"></div></div>
+      <div class="spacerow"><span class="spacelabel">--sp-4 · 16px</span><div class="spacebar" style="width:16px"></div></div>
+      <div class="spacerow"><span class="spacelabel">--sp-5 · 24px</span><div class="spacebar" style="width:24px"></div></div>
+      <div class="spacerow"><span class="spacelabel">--sp-6 · 32px</span><div class="spacebar" style="width:32px"></div></div>
+      <div class="spacerow"><span class="spacelabel">--sp-8 · 64px</span><div class="spacebar" style="width:64px"></div></div>
+    </div>
+
+    <div class="subhead">Radios de esquina</div>
+    <div class="radii">
+      <div class="radio-box"><div class="radio-vis" style="border-radius:8px"></div><div class="lbl">8px · sm</div></div>
+      <div class="radio-box"><div class="radio-vis" style="border-radius:12px"></div><div class="lbl">12px · md</div></div>
+      <div class="radio-box"><div class="radio-vis" style="border-radius:20px"></div><div class="lbl">20px · lg</div></div>
+      <div class="radio-box"><div class="radio-vis" style="border-radius:28px"></div><div class="lbl">28px · xl</div></div>
+      <div class="radio-box"><div class="radio-vis" style="border-radius:40px"></div><div class="lbl">40px · pill</div></div>
+    </div>
+  </div>
+
+  <!-- ============ CAPA 2: ESTILOS BASE ============ -->
+  <div class="section" id="estilos">
+    <span class="layer-tag">Capa 2 · Las moléculas</span>
+    <div class="sec-head"><span class="sec-num">02</span><h2>Estilos base</h2></div>
+    <p class="sec-desc">Cómo se combinan los tokens para crear la personalidad "premium pero cercana": jerarquía tipográfica, superficies, sombras y el uso correcto del color.</p>
+
+    <div class="subhead">Jerarquía de texto</div>
+    <div class="demo">
+      <div style="font-family:var(--serif);font-size:34px;color:var(--navy);margin-bottom:6px">Display — titulares de impacto</div>
+      <div style="font-weight:700;font-size:18px;color:var(--navy);margin-bottom:6px">Subtítulo — guía la lectura</div>
+      <div style="font-size:16px;color:var(--g700);margin-bottom:6px">Cuerpo — el texto que explica, en tono de tú y sin jerga.</div>
+      <div style="font-size:14px;color:var(--g500)">Apoyo — notas, fechas, metadatos.</div>
+    </div>
+
+    <div class="subhead">Uso del color (regla 60-30-10)</div>
+    <div class="demo">
+      <div style="display:flex;height:60px;border-radius:var(--r-sm);overflow:hidden">
+        <div style="flex:6;background:var(--teal);display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:500">60% Turquesa</div>
+        <div style="flex:3;background:#fff;display:flex;align-items:center;justify-content:center;color:var(--g700);font-size:13px;font-weight:500;border:1px solid var(--g200)">30% Blanco</div>
+        <div style="flex:1;background:var(--yellow);display:flex;align-items:center;justify-content:center;color:var(--navy);font-size:12px;font-weight:700">10%</div>
+      </div>
+      <p style="font-size:13px;color:var(--g500);margin-top:12px">El turquesa domina, el blanco da aire, el amarillo es solo acento — nunca protagonista. Esto mantiene el look premium sin saturar.</p>
+    </div>
+
+    <div class="subhead">Superficies y sombras</div>
+    <div class="demo-grid">
+      <div style="background:#fff;border:1px solid var(--g200);border-radius:var(--r-md);padding:20px"><div style="font-weight:500;color:var(--navy)">Tarjeta plana</div><div style="font-size:13px;color:var(--g500);margin-top:4px">Borde sutil, sin sombra. Para docs.</div></div>
+      <div style="background:#fff;border-radius:var(--r-md);padding:20px;box-shadow:var(--shadow-soft)"><div style="font-weight:500;color:var(--navy)">Tarjeta elevada</div><div style="font-size:13px;color:var(--g500);margin-top:4px">Sombra suave. Para redes y web.</div></div>
+    </div>
+  </div>
+
+  <!-- ============ CAPA 3: COMPONENTES ============ -->
+  <div class="section" id="componentes">
+    <span class="layer-tag">Capa 3 · Los órganos</span>
+    <div class="sec-head"><span class="sec-num">03</span><h2>Componentes</h2></div>
+    <p class="sec-desc">Piezas reusables ya armadas. Estos bloques se combinan para construir cualquier plantilla — en redes, documentos o web.</p>
+
+    <div class="subhead">Botones</div>
+    <div class="demo">
+      <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center">
+        <button class="c-btn c-btn-primary">Escríbenos hoy</button>
+        <button class="c-btn c-btn-accent">Agéndalo</button>
+        <button class="c-btn c-btn-ghost">Ver más</button>
+      </div>
+    </div>
+
+    <div class="subhead">Badges</div>
+    <div class="demo">
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <span class="c-badge c-badge-teal">Tip tributario</span>
+        <span class="c-badge c-badge-yellow">📅 Calendario</span>
+        <span class="c-badge c-badge-urgent">Vence 30 jun</span>
+      </div>
+    </div>
+
+    <div class="subhead">Tarjeta de dato</div>
+    <div class="demo">
+      <div class="demo-grid">
+        <div class="c-datacard"><div class="num">24/7</div><div class="lbl">Acompañamiento real, todos los días</div></div>
+        <div class="c-datacard"><div class="num">+50</div><div class="lbl">Empresas acompañadas desde 2020</div></div>
+      </div>
+    </div>
+
+    <div class="subhead">Cápsula de NIT</div>
+    <div class="demo">
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <div class="c-nit"><div class="d">12</div><div class="n">01-02</div></div>
+        <div class="c-nit"><div class="d">13</div><div class="n">03-04</div></div>
+        <div class="c-nit"><div class="d">14</div><div class="n">05-06</div></div>
+        <div class="c-nit"><div class="d">15</div><div class="n">07-08</div></div>
+      </div>
+      <p style="font-size:13px;color:var(--g500);margin-top:12px">El componente base de las tablas de calendario tributario.</p>
+    </div>
+
+    <div class="subhead">Cita de Karen</div>
+    <div class="demo">
+      <div class="c-quote">
+        <p>"Tu tranquilidad tributaria, garantizada. Siempre a tiempo, siempre contigo."</p>
+        <div class="who">— Karen Torres, fundadora de Colficon</div>
+      </div>
+    </div>
+
+    <div class="subhead">Footer de marca</div>
+    <div class="demo">
+      <div class="c-foot">
+        <div class="logo">Col<em>ficon</em></div>
+        <div class="handle">@colficon · Bogotá · Zipaquirá</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ CAPA 4: PLANTILLAS ============ -->
+  <div class="section" id="plantillas">
+    <span class="layer-tag">Capa 4 · El cuerpo completo</span>
+    <div class="sec-head"><span class="sec-num">04</span><h2>Plantillas</h2></div>
+    <p class="sec-desc">Las piezas finales que ensamblan los componentes. Cada una respeta el filtro de marca: "se ve como una firma grande, seria y con imagen — pero cercana".</p>
+
+    <div class="subhead">Carrusel de Instagram (4:5)</div>
+    <div class="tmpl-grid">
+      <div class="tmpl">
+        <div class="tmpl-canvas t-hook">
+          <span class="tag">Awareness</span>
+          <h4>Si tu contador <span class="hl">desaparece</span> justo cuando lo necesitas…</h4>
+          <div class="foot">@colficon</div>
+        </div>
+        <div class="tmpl-label">Slide Hook<span>Fondo turquesa · título serif · acento amarillo</span></div>
+      </div>
+      <div class="tmpl">
+        <div class="tmpl-canvas t-content">
+          <div class="n">2</div>
+          <h4>Planeación tributaria que te ahorra plata</h4>
+          <p>Una idea por slide, mucho aire, jerarquía clara.</p>
+          <div class="foot">COLFICON</div>
+        </div>
+        <div class="tmpl-label">Slide Contenido<span>Fondo blanco · número turquesa · texto navy</span></div>
+      </div>
+      <div class="tmpl">
+        <div class="tmpl-canvas t-cta">
+          <h4>¿Listo para un contador que sí cumple?</h4>
+          <div class="btn">Escríbenos hoy 📩</div>
+          <div class="foot">@colficon</div>
+        </div>
+        <div class="tmpl-label">Slide CTA<span>Fondo turquesa profundo · botón amarillo</span></div>
+      </div>
+    </div>
+
+    <div class="note"><b>Otras plantillas del sistema</b> (ya construidas): tabla de calendario tributario (4:5), portada de Facebook (820×312), cuenta de cobro (A4), y la story vertical (9:16). Todas usan estos mismos tokens y componentes.</div>
+  </div>
+
+  <!-- ============ REGLAS DE ORO ============ -->
+  <div class="section" id="reglas">
+    <div class="sec-head"><span class="sec-num">★</span><h2>Reglas de oro</h2></div>
+    <p class="sec-desc">El filtro mental antes de publicar cualquier pieza.</p>
+    <div class="demo-grid">
+      <div style="background:var(--green-soft);border-radius:var(--r-md);padding:20px">
+        <div style="font-size:12px;font-weight:700;text-transform:uppercase;color:var(--teal-deep);margin-bottom:12px">Sí</div>
+        <div style="font-size:14px;color:var(--g700);line-height:1.9">Turquesa dominante + amarillo de acento<br>Fotos reales de Karen<br>Jerarquía clara y mucho aire<br>Tono de tú, sin jerga<br>Flecha de crecimiento como motivo</div>
+      </div>
+      <div style="background:var(--red-bg);border-radius:var(--r-md);padding:20px">
+        <div style="font-size:12px;font-weight:700;text-transform:uppercase;color:var(--red);margin-bottom:12px">No</div>
+        <div style="font-size:14px;color:var(--g700);line-height:1.9">Glassmorphism (es de Alegra)<br>Humor Gen Z (es de Fernando)<br>Montajes caóticos o recargados<br>Minimalismo frío y vacío<br>Más de 2 colores de acento</div>
+      </div>
+    </div>
+    <div class="c-quote" style="margin-top:24px">
+      <p>"¿Esto se ve como una firma grande, seria y con imagen — pero cercana?"</p>
+      <div class="who">El filtro de una sola pregunta</div>
+    </div>
+  </div>
+
+  <div class="footer">Colficon Design System · v1 · Construido por @eferodriguez · Turquesa #24B5B8 · Amarillo #F6D60A</div>
+
+</div>
+</body>
+</html>
